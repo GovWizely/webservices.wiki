@@ -14,6 +14,11 @@
 
 ### 3. Use IM in all existing webservices importers
 
+##### TODO:
+
+- Adjust all importers so that they query IM for industry field values.
+- Adjust query params of all endpoints so that they accept an "industries" (plural) param and that they each work in a consistent way.
+
 ##### Notes:
 
 - When writing specs, we should use the [VCR gem](https://github.com/vcr/vcr) to record results from IM, so that our specs don’t access the network every time they run.
