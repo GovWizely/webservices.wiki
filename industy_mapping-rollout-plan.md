@@ -12,7 +12,11 @@
 
 - We’d use staging to test code changes to IM. However, when mapping industries during import on production *and staging*, we should communicate with IM production (so that we are getting production data).
 
-### 3. Use IM in all existing webservices importers
+### 3. Make IM production publicly accessible
+
+Right now in order to access it you must add an entry to the system's /etc/hosts file.
+
+### 4. Use IM in all existing webservices importers
 
 ##### TODO:
 
@@ -23,7 +27,7 @@
 
 - When writing specs, we should use the [VCR gem](https://github.com/vcr/vcr) to record results from IM, so that our specs don’t access the network every time they run.
 
-### 4. Establish a “feedback” process
+### 5. Establish a “feedback” process
 ...that gathers industry strings from new sources and ensures they are added to IM.
 
 One way to do this would be to add functionality to IM that records unfulfilled lookups and provides a tool for admin users to go through these and add them to the DB as necessary.
