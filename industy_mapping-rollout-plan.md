@@ -1,16 +1,23 @@
-1. Open source the industry_mapping (IM) app.
-TODO:
+### 1. Open source the industry_mapping (IM) app.
+
+#### TODO:
+
 - Compile list of files that have sensitive data which should not be OS’ed.
 - Create new IM repo in GW account, init it with single commit containing all code minus sensitive files (and Capistrano config?)
 - Fork GW repo in ITA account, adjust IM production’s deployment process so that it includes sensitive files (just like how webservices was done).
 
-2. Set up AWS Stack for IM staging.
-Notes:
+### 2. Set up AWS Stack for IM staging.
+
+#### Notes:
+
 - We’d use staging to test code changes to IM. However, when mapping industries during import on production *and staging*, we should communicate with IM production (so that we are getting production data).
 
-3. Use IM in all existing webservices importers.
-Notes:
+### 3. Use IM in all existing webservices importers.
+
+#### Notes:
+
 - When writing specs, we should use the [VCR gem](https://github.com/vcr/vcr) to record results from IM, so that our specs don’t access the network every time they run.
 
-4. Establish a “feedback” process, that gathers industry strings from new sources and ensures they are added to IM.
+### 4. Establish a “feedback” process, that gathers industry strings from new sources and ensures they are added to IM.
+
 One way to do this would be to add functionality to IM that records unfulfilled lookups and provides a tool for admin users to go through these and add them to the DB as necessary.
