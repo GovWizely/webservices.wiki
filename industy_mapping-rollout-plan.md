@@ -18,6 +18,7 @@
 
 - When writing specs, we should use the [VCR gem](https://github.com/vcr/vcr) to record results from IM, so that our specs don’t access the network every time they run.
 
-### 4. Establish a “feedback” process, that gathers industry strings from new sources and ensures they are added to IM.
+### 4. Establish a “feedback” process
+...that gathers industry strings from new sources and ensures they are added to IM.
 
 One way to do this would be to add functionality to IM that records unfulfilled lookups and provides a tool for admin users to go through these and add them to the DB as necessary.
