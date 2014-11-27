@@ -1,4 +1,4 @@
-### 1. Open source the industry_mapping (IM) app.
+### 1. Open source the industry_mapping (IM) app
 
 ##### TODO:
 
@@ -6,13 +6,13 @@
 - Create new IM repo in GW account, init it with single commit containing all code minus sensitive files (and Capistrano config?)
 - Fork GW repo in ITA account, adjust IM production’s deployment process so that it includes sensitive files (just like how webservices was done).
 
-### 2. Set up AWS Stack for IM staging.
+### 2. Set up AWS Stack for IM staging
 
 ##### Notes:
 
 - We’d use staging to test code changes to IM. However, when mapping industries during import on production *and staging*, we should communicate with IM production (so that we are getting production data).
 
-### 3. Use IM in all existing webservices importers.
+### 3. Use IM in all existing webservices importers
 
 ##### Notes:
 
