@@ -22,7 +22,7 @@ Right now in order to access it you must add an entry to the system's /etc/hosts
 
 ##### TODO:
 
-1. Adjust all importers so that they query IM for industry field values.
+1. Adjust all importers so that they query IM for industry field values. We'd use the [industry_mapping_client gem](https://github.com/GovWizely/industry_mapping_client).
 2. Adjust query params of all endpoints so that they accept an "industries" (plural) param and that they each work in a consistent way.
 
 ##### Notes:
