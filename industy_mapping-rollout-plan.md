@@ -1,3 +1,5 @@
+# Plan
+
 ### 1. Open source the industry_mapping (IM) app
 
 ##### TODO:
@@ -31,3 +33,14 @@ Right now in order to access it you must add an entry to the system's /etc/hosts
 ...that gathers industry strings from new sources and ensures they are added to IM.
 
 One way to do this would be to add functionality to IM that records unfulfilled lookups and provides a tool for admin users to go through these and add them to the DB as necessary.
+
+##### Notes
+
+- If we do go with the "unfulfilled lookups" feature, we'd need to take care to only record if the requests came from specific environments (probably staging and production).
+
+# To Discuss
+
+1. IM production setup. Are we going to keep the current production hosting as-is, or scrap it and manage it under ITA's AWS OpsWorks account? If we're to keep it as-is, I may need ssh access to the server in order to complete Plan 1.3. and Plan 3. above.
+2. The [questions that Yury brought up](https://www.pivotaltracker.com/story/show/79335014).
+3. We should work out the details of the feedback process mentioned in Plan 5.
+    
