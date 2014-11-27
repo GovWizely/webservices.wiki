@@ -2,9 +2,9 @@
 
 ##### TODO:
 
-a. Compile list of files that have sensitive data which should not be OS’ed.
-b. Create new IM repo in GW account, init it with single commit containing all code minus sensitive files (and Capistrano config?)
-c. Fork GW repo in ITA account, adjust IM production’s deployment process so that it includes sensitive files (just like how webservices was done).
+1. Compile list of files that have sensitive data which should not be OS’ed.
+2. Create new IM repo in GW account, init it with single commit containing all code minus sensitive files (and Capistrano config?)
+3. Fork GW repo in ITA account, adjust IM production’s deployment process so that it includes sensitive files (just like how webservices was done).
 
 ### 2. Set up AWS Stack for IM staging
 
