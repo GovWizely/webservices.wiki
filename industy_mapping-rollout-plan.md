@@ -20,8 +20,8 @@ Right now in order to access it you must add an entry to the system's /etc/hosts
 
 ##### TODO:
 
-- Adjust all importers so that they query IM for industry field values.
-- Adjust query params of all endpoints so that they accept an "industries" (plural) param and that they each work in a consistent way.
+1. Adjust all importers so that they query IM for industry field values.
+2. Adjust query params of all endpoints so that they accept an "industries" (plural) param and that they each work in a consistent way.
 
 ##### Notes:
 
