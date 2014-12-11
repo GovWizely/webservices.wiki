@@ -4,19 +4,21 @@
 
 ##### TODO:
 
-1. Compile list of files that have sensitive data which should not be OS’ed.
-2. Create new IM repo in GW account, init it with single commit containing all code minus sensitive files (and Capistrano config?)
-3. Fork GW repo in ITA account, adjust IM production’s deployment process so that it includes sensitive files (just like how webservices was done).
+~~1. Compile list of files that have sensitive data which should not be OS’ed.~~
+~~2. Create new IM repo in GW account, init it with single commit containing all code minus sensitive files (and Capistrano config?)~~
+3. Fork GW repo in ITA account, set up IM production hosting.
 
-### 2. Set up AWS Stack for IM staging
+~~### 2. Set up AWS Stack for IM staging
 
 ##### Notes:
 
-- We’d use staging to test code changes to IM. However, when mapping industries during import on production *and staging*, we should communicate with IM production (so that we are getting production data).
+- We’d use staging to test code changes to IM. However, when mapping industries during import on production *and staging*, we should communicate with IM production (so that we are getting production data).~~
 
-### 3. Make IM production accessible via DNS lookup
+~~### 3. Make IM production accessible via DNS lookup~~
 
-Right now in order to access it you must add an entry to the system's /etc/hosts file.
+~~Right now in order to access it you must add an entry to the system's /etc/hosts file.~~
+
+[Will fall out of 1.3.]
 
 ### 4. Use IM in all existing webservices importers
 
