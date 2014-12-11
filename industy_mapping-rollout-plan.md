@@ -14,7 +14,7 @@
 
 - ~~We’d use staging to test code changes to IM. However, when mapping industries during import on production *and staging*, we should communicate with IM production (so that we are getting production data).~~
 
-~~### 3. Make IM production accessible via DNS lookup~~
+### ~~3. Make IM production accessible via DNS lookup~~
 
 ~~Right now in order to access it you must add an entry to the system's /etc/hosts file.~~
 
