@@ -25,12 +25,15 @@
 ##### TODO:
 
 1. Adjust all importers so that they query IM for industry field values. We'd use the [industry_mapping_client gem](https://github.com/GovWizely/industry_mapping_client).
-  - [MRL integration is in progress.]
+  - MRL integration is in progress.
+  - Trade Leads and Events will come next.
+  - For other sources, we still need to decide whether or not to use IM.
 2. Adjust query params of all endpoints so that they accept an "industries" (plural) param and that they each work in a consistent way.
 
 ##### Notes:
 
 - When writing specs, we should use the [VCR gem](https://github.com/vcr/vcr) to record results from IM, so that our specs don’t access the network every time they run.
+- We're going to have to set up caching of results in webservices, or add bulk-lookup functionality to IM, or both. After experimenting with MRL, we found 1 lookup per source doc to be unacceptably slow.
 
 ### 5. Establish a “feedback” process
 ...that gathers industry strings from new sources and ensures they are added to IM.
