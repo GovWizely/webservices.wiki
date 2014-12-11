@@ -8,11 +8,11 @@
 ~~2. Create new IM repo in GW account, init it with single commit containing all code minus sensitive files (and Capistrano config?)~~
 3. Fork GW repo in ITA account, set up IM production hosting.
 
-~~### 2. Set up AWS Stack for IM staging
+~~### 2. Set up AWS Stack for IM staging~~
 
-##### Notes:
+##### Notes:~~
 
-- We’d use staging to test code changes to IM. However, when mapping industries during import on production *and staging*, we should communicate with IM production (so that we are getting production data).~~
+- ~~We’d use staging to test code changes to IM. However, when mapping industries during import on production *and staging*, we should communicate with IM production (so that we are getting production data).~~
 
 ~~### 3. Make IM production accessible via DNS lookup~~
 
