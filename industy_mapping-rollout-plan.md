@@ -1,6 +1,6 @@
 # Plan
 
-### 6. Adjust Stuart and Bob's Google Sheet
+### 6. Adjust Google Sheet
 
 ...so that it can be auto-imported into IM. All I'll need to do is rename the column headers.
 
