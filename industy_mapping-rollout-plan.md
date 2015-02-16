@@ -1,24 +1,16 @@
 # Plan
 
-### 1. Open source the industry_mapping (IM) app
+### 6. Adjust Stuart and Bob's Google Sheet
 
-##### TODO:
+...so that it can be auto-imported into IM. All I'll need to do is rename the column headers.
 
-1. ~~Compile list of files that have sensitive data which should not be OS’ed.~~
-2. ~~Create new IM repo in GW account, init it with single commit containing all code minus sensitive files (and Capistrano config?)~~
-3. Fork GW repo in ITA account, set up IM production hosting.
 
-### ~~2. Set up AWS Stack for IM staging~~
 
-##### ~~Notes:~~
+### 5. Establish a “feedback” process
+...that gathers industry strings from new sources and ensures they are added to IM.
 
-- ~~We’d use staging to test code changes to IM. However, when mapping industries during import on production *and staging*, we should communicate with IM production (so that we are getting production data).~~
+Add functionality to IM that records unfulfilled lookups and provides a tool for admin users to go through these and add them to the DB as necessary.
 
-### ~~3. Make IM production accessible via DNS lookup~~
-
-~~Right now in order to access it you must add an entry to the system's /etc/hosts file.~~
-
-[Will fall out of 1.3.]
 
 ### 4. Use IM in all existing webservices importers
 
@@ -35,12 +27,29 @@
 - When writing specs, we should use the [VCR gem](https://github.com/vcr/vcr) to record results from IM, so that our specs don’t access the network every time they run.
 - We're going to have to set up caching of results in webservices, or add bulk-lookup functionality to IM, or both. After experimenting with MRL, we found 1 lookup per source doc to be unacceptably slow.
 
-### 5. Establish a “feedback” process
-...that gathers industry strings from new sources and ensures they are added to IM.
 
-Add functionality to IM that records unfulfilled lookups and provides a tool for admin users to go through these and add them to the DB as necessary.
+## Mostly done already:
 
-### 6. Adjust Stuart and Bob's Google Sheet so that it can be auto-imported into IM.
+### 1. Open source the industry_mapping (IM) app
+##### TODO:
+
+1. ~~Compile list of files that have sensitive data which should not be OS’ed.~~
+2. ~~Create new IM repo in GW account, init it with single commit containing all code minus sensitive files (and Capistrano config?)~~
+3. Fork GW repo in ITA account, set up IM production hosting.
 
 
+
+### ~~2. Set up AWS Stack for IM staging~~
+
+##### ~~Notes:~~
+
+- ~~We’d use staging to test code changes to IM. However, when mapping industries during import on production *and staging*, we should communicate with IM production (so that we are getting production data).~~
+
+
+
+### ~~3. Make IM production accessible via DNS lookup~~
+
+~~Right now in order to access it you must add an entry to the system's /etc/hosts file.~~
+
+[Will fall out of 1.3.]
     
