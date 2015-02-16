@@ -39,4 +39,8 @@
 ...that gathers industry strings from new sources and ensures they are added to IM.
 
 Add functionality to IM that records unfulfilled lookups and provides a tool for admin users to go through these and add them to the DB as necessary.
+
+### 6. Adjust Stuart and Bob's Google Sheet so that it can be auto-imported into IM.
+
+
     
