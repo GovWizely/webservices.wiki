@@ -25,7 +25,7 @@
 ##### TODO:
 
 1. Adjust all importers so that they query IM for industry field values. We'd use the [industry_mapping_client gem](https://github.com/GovWizely/industry_mapping_client).
-  - MRL integration is ~~in progress~~done.
+  - MRL integration is ~~in progress~~ done.
   - Trade Leads and Events will come next.
   - For other sources, we still need to decide whether or not to use IM.
 2. Adjust query params of all endpoints so that they accept an "industries" (plural) param and that they each work in a consistent way.
