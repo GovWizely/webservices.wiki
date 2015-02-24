@@ -14,7 +14,7 @@ The following points describe a story's lifetime, while also giving instructions
 
 5. When the work has been deployed to staging, mark the story as "Delivered". On the story, ask the requester to review the work, giving any details they'll need (URL, example search queries, etc.). Ask the requester to indicate on the story that they're happy with the work once they've reviewed it.
 
-6. Once the requester is happy with the work, add the "requester review done" label to the PR.
+6. Once the requester is happy with the work, add the "requester review done" label to the PR. While this has been going on, you may find that the code reviewer has given the PR the "needs code changes" label and has marked the story "Started". If so, act on their feedback, making the necessary changes.
 
 7. At this point, if the PR hasn't been given the "code review done" label, badger the reviewer until they've reviewed the code. If both "done" labels have been given, the reviewer will merge the PR to master, causing it to be included in the next release to production.
 
@@ -38,3 +38,8 @@ YMMV. A merge-based approach may work just as well. You may find that all you ne
 Once the staging branch contains everything necessary and passes specs, deploy. If possible, mark all "Finished" stories as "Delivered" afterwards. 
 
 ### Code Review
+
+After reviewing the code, please give the PR either a "code review done" or "needs code changes" label. If the PR needs changes, mark the story as "Started" in PT.
+
+### Deployment Process
+
