@@ -10,7 +10,7 @@ The following points describe a story's lifetime, while also giving instructions
 
 3. Location of code: do your work on a [topic branch](http://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows#Topic-Branches).
 
-4. When you feel your work is ready for review, open a PR against master then ask a dev capable of deploying to staging (James or Calum at time or writing) to deploy the work to staging. (See the "Deploying to staging" section below for more info on this.) Assign the PR to a developer for code review.
+4. When you feel your work is ready for review, open a PR against master then ask a dev capable of deploying to staging (James or Calum at time or writing) to deploy the work to staging. (See [Deploying to Staging](#deploying-to-staging) for more info.) Assign the PR to a developer for code review.
 
 5. Mark the story as "Finished".
 
