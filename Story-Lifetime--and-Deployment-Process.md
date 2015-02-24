@@ -41,5 +41,8 @@ Once the staging branch contains everything necessary and passes specs, deploy. 
 
 After reviewing the code, please give the PR either a "code review done" or "needs code changes" label. If the PR needs changes, mark the story as "Started" in PT.
 
-### Deployment Process
+### Production Deployment Process
 
+Our policy is: if it's on master, it's good to go to production.
+
+We'll deploy to production once per week. After doing so, the release engineer (James at time or writing) will tag the Git repo indicating which commit was deployed. Tag format will be something like "RELEASE_20141225134500".
