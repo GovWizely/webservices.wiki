@@ -10,7 +10,7 @@ The following points describe a story's lifetime, while also giving instructions
 
 3. Location of code: do your work on a [topic branch](http://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows#Topic-Branches).
 
-4. When you feel your work is ready for review, open a PR against master then ask a dev capable of deploying to staging (James or Calum at time or writing) to deploy the work to staging. (See [Deploying to Staging](#deploying-to-staging) for more info.) Assign the PR to a developer for [code review](#Code-Review). Mark the story as "Finished".
+4. When you feel your work is ready for review, open a PR against master then ask a dev capable of deploying to staging (James or Calum at time or writing) to deploy the work to staging. (See [Deploying to Staging](#deploying-to-staging) for more info.) Assign the PR to a developer for [code review](#Code-Review). Mark the story as "Finished". Please squash your commits into one at this point.
 
 5. When the work has been deployed to staging, mark the story as "Delivered". On the story, ask the requester to review the work, giving any details they'll need (URL, example search queries, etc.). Ask the requester to indicate on the story that they're happy with the work once they've reviewed it.
 
@@ -22,5 +22,19 @@ The following points describe a story's lifetime, while also giving instructions
 
 ### Deploying to Staging
 
+As much as possible, we'll use the "staging" branch to deploy to staging.
+
+The trick to managing staging is to be aware of everything that needs to be there when you need to deploy something. e.g., if you need to deploy someone's work, but there are other changes already on staging that haven't been reviewed yet, you need to set the staging branch up so that it contains both changes. There are several ways you can do this. Starting from scratch, I'd do:
+```
+git fetch
+git checkout staging
+git reset --hard origin/master
+git cherry-pick [sha of work that's already there]
+git cherry-pick [sha of work I'm deploying]
+git push -f origin staging
+```
+YMMV. A merge-based approach may work just as well. You may find that all you need to do is merge/cherry-pick onto staging (i.e. there may be no need to `reset` to master). As long as you get everything that needs to be on the staging branch in place, exact instructions aren't that useful here.
+
+Once the staging branch contains everything necessary and passes specs, deploy. If possible, mark all "Finished" stories as "Delivered" afterwards. 
 
 ### Code Review
