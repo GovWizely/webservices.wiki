@@ -1,4 +1,4 @@
-This page explains how a story should be managed, from it's inception to being deployed to production.
+This page explains how a story should be managed, from its inception to being deployed to production.
 
 ### Story Lifetime
 
