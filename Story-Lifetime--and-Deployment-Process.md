@@ -41,6 +41,12 @@ Once the staging branch contains everything necessary and passes specs, deploy. 
 
 After reviewing the code, please give the PR either a "code review done" or "needs code changes" label. If the PR needs changes, mark the story as "Started" in PT.
 
+When reviewing code, in addition to making sure the changes fulfil the request of the story, please check:
+- That specs pass.
+- Test coverage: should always be kept at 100%.
+- Code Climate score: it should never decrease, unless there's a good reason.
+- That the source has been formatted by `rubocop -a`.
+
 ### Production Deployment Process
 
 Our policy is: if it's on master, it's good to go to production.
