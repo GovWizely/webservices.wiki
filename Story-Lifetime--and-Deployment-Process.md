@@ -47,7 +47,7 @@ When reviewing code, in addition to making sure the changes fulfil the request o
 
 After reviewing the code, please give the PR either a "code review done" or "needs code changes" label. If the PR needs changes, mark the story as "Started" in PT.
 
-### Production Deployment Process
+### Deploying to Production
 
 Our policy is: if it's on master, it's good to go to production.
 
