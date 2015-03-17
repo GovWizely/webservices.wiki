@@ -12,7 +12,7 @@ The following points describe a story's lifetime, while also giving instructions
 
 4. When you feel your work is ready for review, open a PR against master then ask a dev capable of deploying to staging (James or Calum at time or writing) to deploy the work to staging. (See [Deploying to Staging](#deploying-to-staging) for more info.) Assign the PR to a developer for [code review](#Code-Review). Mark the story as "Finished". Please squash your commits into one at this point.
 
-5. When the work has been deployed to staging, mark the story as "Delivered". On the story, ask the requester to review the work, giving any details they'll need (URL, example search queries, etc.). Ask the requester to indicate on the story that they're happy with the work once they've reviewed it.
+5. When the work has been deployed to staging, mark the story as "Delivered". On the story, ask the requester to review the work, giving any details they'll need (URL, example search queries, etc.). Ask the requester to "Accept" the story once they're happy with the work once they've reviewed it.
 
 6. Once the requester is happy with the work, add the "requester review done" label to the PR. While this has been going on, you may find that the code reviewer has given the PR the "needs code changes" label and has marked the story "Started". If so, act on their feedback, making the necessary changes.
 
