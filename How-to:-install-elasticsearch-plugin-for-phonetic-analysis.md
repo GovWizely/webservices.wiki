@@ -10,4 +10,4 @@ On ubuntu 12.04 and 14.04, the default directory is `/usr/share/elasticsearch`.
 
 See https://github.com/elastic/elasticsearch-analysis-phonetic/blob/master/README.md for additional information.
 
-NB: remember to restart elasticsearch after you install the plugin.
+Reminder: you need to restart elasticsearch after you install the plugin.
