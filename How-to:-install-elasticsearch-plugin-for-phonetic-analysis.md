@@ -1,6 +1,3 @@
-Phonetic Analysis for Elasticsearch
-===================================
-
 The Phonetic Analysis plugin integrates phonetic token filter analysis with elasticsearch.
 
 In order to install the plugin, run from your elasticsearch directory: 
