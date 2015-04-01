@@ -8,17 +8,17 @@ The following points describe a story's lifetime, while also giving instructions
 
 2. Start: to start the story, give it an estimate and click "Start".
 
-3. Location of code: do your work on a [topic branch](http://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows#Topic-Branches).
+3. Location of code: do your work on a [topic branch](http://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows#Topic-Branches). Be mindful to update our documentation on [developerportal](https://github.com/GovWizely/developerportal) by opening a PR if necessary.
 
-4. When you feel your work is ready for review, open a PR against master then ask a dev capable of deploying to staging (James or Calum at time or writing) to deploy the work to staging. (See [Deploying to Staging](#deploying-to-staging) for more info.) Assign the PR to a developer for [code review](#Code-Review). Mark the story as "Finished". Please squash your commits into one at this point.
+4. When you feel your work is ready for review, open a PR against master assign it to a dev for review. If you want the work onto staging for feedback before it is complete, ask a dev capable of deploying to staging (James or Calum at time or writing) to do so.
 
-5. When the work has been deployed to staging, mark the story as "Delivered". On the story, ask the requester to review the work, giving any details they'll need (URL, example search queries, etc.). Ask the requester to "Accept" the story once they're happy with the work once they've reviewed it.
+5. If you don't have further code changes to make, mark the story as "Finished". Please organize your commits at this point by squashing together etc.
 
-6. Once the requester is happy with the work, add the "requester review done" label to the PR. While this has been going on, you may find that the code reviewer has given the PR the "needs code changes" label and has marked the story "Started". If so, act on their feedback, making the necessary changes.
+6. When the work has been deployed to staging and you don't plan on making further changes, mark the story as "Delivered" On the story, ask the requester to review the work, giving any details they'll need (URL, example search queries, etc.). Ask the requester to "Accept" the story once they're happy with the work.
 
-7. At this point, if the PR hasn't been given the "code review done" label, badger the reviewer until they've reviewed the code. If both "done" labels have been given, the reviewer will merge the PR to master, causing it to be included in the next release to production.
+7. Once the requester is happy with the work, add the "requester review done" label to the PR. While this has been going on, you may find that the code reviewer has given the PR the "needs code changes" label and has marked the story "Started". If so, act on their feedback, making the necessary changes.
 
-8. Once the story has been deployed to production, the requester will mark the story as "Accepted". Lifetime over.
+8. At this point, if the PR hasn't been given the "code review done" label, badger the reviewer until they've reviewed the code. If both "done" labels have been given, the reviewer will merge the PR to master, causing it to be included in the next release to production.
 
 ### Deploying to Staging
 
