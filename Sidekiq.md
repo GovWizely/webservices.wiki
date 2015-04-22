@@ -15,3 +15,7 @@
     }
   ```
 3. Deploy app.
+
+## Outstanding issues
+
+- I'd want to look into monitoring of the Sidekiq process, to ensure that it is restarted if it dies.
