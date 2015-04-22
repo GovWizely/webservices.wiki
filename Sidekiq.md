@@ -7,10 +7,10 @@
   - Update custom recipes (Deployments -> Run Command -> Update Custom Cookbooks)
   - Add recipe to Deploy list (Layers -> Rails App Server -> Recipes -> Edit -> Under Custom Chef Recipes, add “opsworks-sidekiq::deploy” to Deploy list -> Save)
   - Add necessary settings to Stack settings (Stack -> Stack Settings -> Edit -> add the following to Custom JSON -> Save)
-    ```
+```
     "deploy": {
       "YOURAPPNAME": {
         "sidekiq": {"bundle exec sidekiq -e production 2>&1 >> log/sidekiq.log"}
       }
     }
-    ```
+```
