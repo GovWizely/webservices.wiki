@@ -16,6 +16,10 @@
   ```
 3. Deploy app.
 
+## Web UI
+
+There's a web UI that provides various tools related to Sidekiq and the workers that are currently running. Just visit /sidekiq on whichever environment you're interested in. You'll have to be logged into the app with an @govwizely.com or @rrsoft.co email address in order to gain access though.
+
 ## Outstanding issues
 
 - I'd want to look into monitoring of the Sidekiq process, to ensure that it is restarted if it dies.
