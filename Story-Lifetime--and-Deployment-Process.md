@@ -51,4 +51,4 @@ After reviewing the code, please give the PR either a "code review done" or "nee
 
 Our policy is: if it's on master, it's good to go to production.
 
-We'll deploy to production once per week. After doing so, the release engineer (James at time or writing) will tag the Git repo indicating which commit was deployed. Tag format will be something like "RELEASE_20141225134500".
+The release engineer (James at time of writing) will sync the govwizely and ITA repos and deploy weekly on Thursdays and on special request.
