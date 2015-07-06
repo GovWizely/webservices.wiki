@@ -1,5 +1,7 @@
 ## Setting up in OpsWorks
 
+[THESE INSTRUCTIONS ARE DEPRECATED. SEE [[How to: set up a fully decoupled AWS Stack]] INSTEAD.]
+
 1. Ensure redis-server is installed:
   - Add “redis-server” as an OS package (Layers -> Rails App Server -> Recipes -> Edit -> Under the OS Packages header enter “redis-server” in the text field -> Save)
   - Install the package on the instance (Stack -> Run Command -> Select “Install Dependencies” from Command select -> click Install Dependencies button)
