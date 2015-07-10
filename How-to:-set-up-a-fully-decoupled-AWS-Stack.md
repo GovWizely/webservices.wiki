@@ -10,3 +10,5 @@
 ## 2. Rails Layer
 
 ## 3. Sidekiq Layer
+
+## Rails revisited: ELB
