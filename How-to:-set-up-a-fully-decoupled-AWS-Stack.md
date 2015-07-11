@@ -24,3 +24,8 @@ Security notes:
 ## 4. Sidekiq Layer
 
 ## Rails Layer Revisited: ELB
+
+-- 
+## Gotchas / Concerns
+
+- We're not using a VPC.
