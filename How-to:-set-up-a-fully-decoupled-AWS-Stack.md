@@ -13,8 +13,14 @@ Create a new Stack:
 
 ## 1. Elasticsearch Layer
 
-## 2. Rails Layer
+Security notes:
 
-## 3. Sidekiq Layer
+## 2. ElasticCache Instance
 
-## Rails revisited: ELB
+Security notes:
+
+## 3. Rails Layer
+
+## 4. Sidekiq Layer
+
+## Rails Layer Revisited: ELB
