@@ -19,7 +19,8 @@ EC2 handles communication between instances via Security Groups. For instances r
 
 ## 2. ElasticCache Instance
 
-Security notes:
+- Create an ElastiCache Cluster, backed by Redis.
+- Create a
 
 ## 3. Rails Layer
 
