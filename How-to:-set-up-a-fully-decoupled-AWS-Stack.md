@@ -12,9 +12,9 @@
   - Berkshelf? yes. Version 3.1.5.
   - Custom JSON: I'll revisit this in the sections that follow.
 
-Add Users to the Stack:
+**Add Users to the Stack:**
 
-
+Before we start creating instances, make sure you configure which Users you'd like to have ssh/sudo access to instances. You can do this via the Users button in the top right nav.
 
 ## 1. Elasticsearch Layer
 
