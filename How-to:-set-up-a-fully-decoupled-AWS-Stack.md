@@ -20,7 +20,8 @@ EC2 handles communication between instances via Security Groups. For instances r
 ## 2. ElasticCache Instance
 
 - Create an ElastiCache Cluster, backed by Redis.
-- Create a
+- Create an Cache Security Group for the Cluster. Authorize "aws-opsworks-rails-app-server" EC2 Security Groups access. Add this as your Cluster's Security Group.
+- The Cluster needs only one Node. Note the Node's Endpoint and Port as we'll need it when setting up the Rails Layer.
 
 ## 3. Rails Layer
 
