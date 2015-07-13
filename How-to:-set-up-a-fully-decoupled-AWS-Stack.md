@@ -78,7 +78,18 @@ Notes on this config:
 - The elasticsearch-cloud-aws plugin version has to correspond with the ES version. Mappings between plugin and ES versions can be found in the [plugin's documentation](https://github.com/elastic/elasticsearch-cloud-aws). Here we use 2.4.2.
 - discovery.zen.ping.multicast must be disabled in AWS.
 
+You can now add instances to the Layer. Once you have three instances online, log into one of them and do `curl localhost:9200`. If you get a 200 response, the cluster is healthy.
+
 **Load Balancer**
+
+It follows from the fact that we have more than one ES node that we'd want to load balance incoming cluster traffic. I haven't set up such a load balancer at this time however. It's worth considering what we do and don't need from such a LB when deciding how to set this up:
+
+The only incoming traffic will be from instances in the Rails Layer of this Stack. So, we don't need to open the LB to the outside word. We can restrict incoming traffic to only instances that have the "AWS-OpsWorks-Rails-Server" Security Group. There's a couple of solutions that therefore come to mind:
+
+- An AWS ELB contained in a VPS and set to be an "internal load balancer".
+- An HAProxy Layer, with a Security Group that only allows incoming traffic from the Rails Layer.
+
+Lastly: it's worth mentioning that when researching LBs for ES, you'll typically find people discussing putting an HTTP server like nginx in front of the cluster, configuring access creds like basic auth, domain names, DNS, SSL, etc. I believe such discussion is for when you want the cluster to be publicly accessible over the internet. In our case, if make sure the firewall is as tight as possible, I don't think we need to slow down access to the cluster with all those things.
 
 **Security notes**
 
