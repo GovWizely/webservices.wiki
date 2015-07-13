@@ -109,10 +109,15 @@ It's worth mentioning that when researching LBs for ES, you'll typically find pe
 - Create a Rails App Server Layer. The settings I used were as follows:
 
     Ruby version: 2.1
+
     Rails stack: Apache2 and Passenger
+
     Passenger version: 4.0.46
+
     RubyGems version: 2.2.2
+
     Install and manage Bundler: Yes
+
     Bundler version: 1.5.3
  
 - asdf
