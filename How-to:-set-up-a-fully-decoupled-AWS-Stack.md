@@ -42,7 +42,7 @@ Before we start creating instances, make sure you configure which Users you'd li
       }
     },
     "cluster": {
-      "name": "webservices-fully-decoupled-staging"
+      "name": "[CHOOSE A SUITABLE NAME]"
     },
     "gateway": {
       "expected_nodes": 3
@@ -59,7 +59,7 @@ Before we start creating instances, make sure you configure which Users you'd li
       },
       "ec2": {
         "tag": {
-          "opsworks:stack": "Webservices fully decoupled staging"
+          "opsworks:stack": "[THE NAME OF YOUR STACK]"
         }
       }
     },
