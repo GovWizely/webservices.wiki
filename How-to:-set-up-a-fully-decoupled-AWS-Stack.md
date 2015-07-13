@@ -188,4 +188,6 @@ Our approach is as follows: we create a Custom Layer called "Sidekiq", add some 
 -- 
 ## Gotchas / Concerns
 
-- We're not using a VPC.
+- We're not using a VPC. Should we be?
+- ES service doesn’t start when instance is stopped then started. Why? [this](https://github.com/elastic/cookbook-elasticsearch/issues/312). Solution? Switch to the new cookbook.
+- If **all** ES instances are stopped, when brought back online all indices have been deleted. Why? [I think] due to the way that the ES recipe sets up the machine on start. It does a fresh install, including wiping out the ES data dir. Solution: don’t ever stop all instances in the cluster. Make sure user data is backed up regularly.
