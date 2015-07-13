@@ -20,6 +20,7 @@ Before we start creating instances, make sure you configure which Users you'd li
 
 - Create a Custom Layer called "Elasticsearch".
 - Add these recipes to the Setup list: java, elasticsearch, elasticsearch::aws, layer-custom::allocation-awareness.
+    test
 - Add the following to the Stack's Custom JSON:
 ```
 {
