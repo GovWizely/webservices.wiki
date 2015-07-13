@@ -120,10 +120,68 @@ It's worth mentioning that when researching LBs for ES, you'll typically find pe
 
     Bundler version: 1.5.3
  
-- asdf
+- Add the following recipes to the deploy list: gw_webservices::rails_config, gw_webservices::cors.
+- Add this JSON to the Stack's Custom JSON:
+```
+{
+  "deploy": {
+    "webservices": {
+      "config": {
+        "secret_token": "???",
+        "devise_secrets": {
+          "secret_key": "???",
+          "pepper": "???"
+        },
+        "sidekiq": {
+          "redis_url": "URL OF YOUR ELASTICACHE NODE"
+        },
+        "environmental_solution": {
+          "username": "???",
+          "password": "???",
+          "web_auth": "???"
+        },
+        "elasticsearch": {
+          "url": "http://PRIVATE-DNS-OF-ONE-OF-THE-NODES:9200"
+        }
+      },
+      "symlink_before_migrate": {
+        "config/elasticsearch.yml": "config/elasticsearch.yml",
+        "config/initializers/secret_token.rb": "config/initializers/secret_token.rb",
+        "config/initializers/devise_secrets.rb": "config/initializers/devise_secrets.rb",
+        "config/initializers/sidekiq.rb": "config/initializers/sidekiq.rb",
+        "config/initializers/environmental_solution.rb": "config/initializers/environmental_solution.rb"
+      }
+    }
+  }
+}
+```
 
+- Add some instances and you're good to go.
+
+Note that we'll revisit the Rails App Server Layer shortly, in order to set up a public facing load balancer.
 
 ## 4. Sidekiq Layer
+
+You may have noticed in the last section some config related to Sidekiq. At this stage, the Rails app knows how to queue Sidekiq jobs, as it knows how to talk to Redis (i.e. the ElastiCache instance). Now we need to set up the instance which will execute Sidekiq jobs.
+
+Our approach is as follows: we create a Custom Layer called "Sidekiq", add some recipes that will start sidekiq on deploy etc., then rather than add a new instance to the layer, we just add one of the existing Rails instances (which handily already has the Rails app code necessary for the sidekiq runner).
+
+- Create a Custom Layer called "Sidekiq".
+- Add the following recipes to the deploy list: gw_webservices::crontabs, sidekiq::deploy gw_webservices::notify_third_parties, gw_webservices::adjust_elasticsearch_indices.
+- Add an instance, but rather than create a new one, choose one of the existing Rails instances.
+- Add the following to the Stack Custom JSON (as per instructions in the [opsworks-sidekiq](https://github.com/brainyatom/opsworks-sidekiq) cookbook documentation:
+```
+{
+  "deploy": {
+    "webservices": {
+      "sidekiq": {
+        "start_command": "bundle exec sidekiq -e staging 2>&1 >> log/sidekiq.log"
+      }
+    }
+  }
+}
+```
+- You'll have to redeploy to the instance in order to get the additional Sidekiq stuff on there.
 
 ## Rails Layer Revisited: ELB
 
