@@ -18,7 +18,65 @@ Before we start creating instances, make sure you configure which Users you'd li
 
 ## 1. Elasticsearch Layer
 
-- Create a Layer called "Elasticsearch".
+- Create a Custom Layer called "Elasticsearch".
+- Add these recipes to the Setup list: java, elasticsearch, elasticsearch::aws, layer-custom::allocation-awareness.
+- Add the following to the Stack's Custom JSON:
+```
+{
+  "java": {
+    "jdk_version": 8,
+    "oracle": {
+      "accept_oracle_download_terms": "true"
+    },
+    "accept_license_agreement": "true",
+    "install_flavor": "oracle"
+  },
+  "elasticsearch": {
+    "version": "1.4.4",
+    "plugins": {
+      "elasticsearch/elasticsearch-cloud-aws": {
+        "version": "2.4.2"
+      }
+    },
+    "cluster": {
+      "name": "webservices-fully-decoupled-staging"
+    },
+    "gateway": {
+      "expected_nodes": 3
+    },
+    "discovery": {
+      "type": "ec2",
+      "zen": {
+        "minimum_master_nodes": 2,
+        "ping": {
+          "multicast": {
+            "enabled": false
+          }
+        }
+      },
+      "ec2": {
+        "tag": {
+          "opsworks:stack": "Webservices fully decoupled staging"
+        }
+      }
+    },
+    "cloud": {
+      "aws": {
+        "region": "us-east-1"
+      }
+    },
+    "path": {
+      "data": "/mnt/elasticsearch-data"
+    },
+    "custom_config": {
+      "cluster.routing.allocation.awareness.attributes": "rack_id"
+    }
+  }
+```
+Notes on this config:
+- I explicitly set the ES version to 1.4.4.
+- The elasticsearch-cloud-aws plugin version has to correspond with the ES version. Mappings between plugin and ES versions can be found in the [plugin's documentation](https://github.com/elastic/elasticsearch-cloud-aws). Here we use 2.4.2.
+- discovery.zen.ping.multicast must be disabled in AWS.
 
 **Load Balancer**
 
