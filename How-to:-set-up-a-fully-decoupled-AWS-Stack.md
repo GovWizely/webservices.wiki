@@ -27,8 +27,8 @@ Before we start creating Layers, we need to create the Security Groups that each
 
 ## 1. Elasticsearch Layer
 
-- Create a Security Group for the Layer called "Webservices-Elasticsearch".
 - Create a Custom Layer called "Elasticsearch".
+  - Use "Webservices-Elasticsearch" as its Security Group.
 - Add these recipes to the Setup list: java, elasticsearch, elasticsearch::aws, layer-custom::allocation-awareness.
 
     Note: There are two versions of the ES cookbook. This setup is using the old version (called the 0.3.x branch). The new version became the default midway through the development of this Stack, and is still going through active development. Since it's very new, I've left switching to it as a future improvement.
