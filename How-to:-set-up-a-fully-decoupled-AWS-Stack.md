@@ -8,7 +8,7 @@
   - Open Advanced...
   - Chef 11.10
   - Custom cookbook URL: `git@github.com:GovWizely/gw_webservices.git`
-  - Ensure the Stack can pull from the repo by adding a Repo ssh key (not to be confused with the key pair above).
+  - Ensure the Stack can pull from the repo by adding a Repo ssh key.
   - Berkshelf? yes. Version 3.1.5.
   - Custom JSON: I'll revisit this in the sections that follow.
 
