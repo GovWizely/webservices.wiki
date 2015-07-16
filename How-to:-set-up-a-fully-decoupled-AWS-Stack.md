@@ -115,6 +115,8 @@ It's worth mentioning that when researching LBs for ES, you'll typically find pe
 
 ## 3. Rails Layer and App
 
+**Rails App Server Layer**
+
 - Create a Rails App Server Layer. The settings I used were as follows:
 
     ```
@@ -161,14 +163,18 @@ It's worth mentioning that when researching LBs for ES, you'll typically find pe
   }
 }
 ```
-- CREATE THE RAILS APP...
-- Add some instances and you're good to go.
-
-Note that we'll revisit the Rails App Server Layer later when setting up a public facing load balancer.
 
 **Single instance staging Stack**
 
 If you want everything to be running on only one instance, then you need to install Redis on the Rails instance, rather than use ElastiCache. In order to do that, add `redis-server` to the list of OS Packages in the Layer's settings. After that, remove the deploy.webservices.config.sidekiq and deploy.webservices.symlink_before_migrate."config/initializers/sidekiq.rb" settings from the Stack's Custom JSON. In the absence of Sidekiq settings Sidekiq will talk to localhost:9200.
+
+** Rails App**
+
+- Go to "Apps" and "Add an App". The settings are relatively straight-forward.
+
+Add some instances to the Layer and you're good to go.
+
+Note that we'll revisit the Rails App Server Layer later when setting up a public facing load balancer.
 
 ## 4. Sidekiq Layer
 
