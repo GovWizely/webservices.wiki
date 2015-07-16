@@ -168,7 +168,7 @@ It's worth mentioning that when researching LBs for ES, you'll typically find pe
 
 If you want everything to be running on only one instance, then you need to install Redis on the Rails instance, rather than use ElastiCache. In order to do that, add `redis-server` to the list of OS Packages in the Layer's settings. After that, remove the deploy.webservices.config.sidekiq and deploy.webservices.symlink_before_migrate."config/initializers/sidekiq.rb" settings from the Stack's Custom JSON. In the absence of Sidekiq settings Sidekiq will talk to localhost:9200.
 
-** Rails App**
+**Rails App**
 
 - Go to "Apps" and "Add an App". The settings are relatively straight-forward.
 
