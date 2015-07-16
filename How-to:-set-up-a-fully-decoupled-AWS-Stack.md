@@ -107,6 +107,8 @@ It's worth mentioning that when researching LBs for ES, you'll typically find pe
 
 ## 2. ElasticCache Instance
 
+[If you're setting up a single instance staging Stack, skip this and instead follow the 
+
 - Create an ElastiCache Cluster, backed by Redis.
 - Create an Cache Security Group for the Cluster. Authorize "aws-opsworks-rails-app-server" EC2 Security Groups access. Add this as your Cluster's Security Group.
 - The Cluster needs only one Node. Note the Node's Endpoint and Port as we'll need it when setting up the Rails Layer.
@@ -159,6 +161,10 @@ It's worth mentioning that when researching LBs for ES, you'll typically find pe
   }
 }
 ```
+
+**Single instance staging Stack**
+
+If you want everything to be running on only one instance, then you need to install Redis on the Rails instance, rather than use ElastiCache. In order to do that, add `redis-server` to the list of server packages to be installed...TBC
 
 - Add some instances and you're good to go.
 
