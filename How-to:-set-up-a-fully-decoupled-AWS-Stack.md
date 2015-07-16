@@ -3,6 +3,7 @@
 **Create a new Stack:**
 
   - Create a VPC that the Stack will live in. Use [this guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/getting-started-create-vpc.html).
+    - Note: if you want to use m1.small instance types (i.e. if you're building a staging environment) don't put your subnet in us-east-1e, as apparently you cannot create these previous generation instances there).
   - Create an IAM Role that ElasticSearch will use for "node discovery & custom Cloudwatch metrics". Give this Role AmazonEC2FullAccess and CloudFrontFullAccess policies. Choose a name that indicates that the Role is to be used by the Stack you're setting up.
   - Create a new Stack in OpsWorks. Use the VPC we just set up, Ubuntu 14.04, no ssh key, Default IAM instance profile: the IAM Role we just created.
   - Open Advanced...
@@ -13,9 +14,16 @@
   - Custom JSON: I'll revisit this in the sections that follow.
   - Use OpsWorks security groups: no.
 
-**Add Users to the Stack:**
+**Stack Users**
 
 Before we start creating instances, make sure you configure which Users you'd like to have ssh/sudo access to instances. You can do this via the Users button in the top right nav.
+
+**Security Groups**
+
+Before we start creating Layers, we need to create the Security Groups that each Layer will assign to its instances. It's easiest to do this all at once. Create two Security Groups:
+
+- "Webservices-Rails": allowing incoming traffic from the internet for SSH, HTTP and HTTPS.
+- "Webservices-Elasticsearch": allowing incoming traffic from the internet for SSH, TCP traffic on 9300 from other instancing in this Security Group, and TCP on 9200 from "Webservices-Rails" instances (this will probably change once I've documented adding an internal ELB for the ES cluster).
 
 ## 1. Elasticsearch Layer
 
