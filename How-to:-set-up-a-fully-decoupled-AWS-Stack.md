@@ -4,7 +4,6 @@
 
   - Create a VPC that the Stack will live in. Use [this guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/getting-started-create-vpc.html).
   - Create an IAM Role that ElasticSearch will use for "node discovery & custom Cloudwatch metrics". Give this Role AmazonEC2FullAccess and CloudFrontFullAccess policies. Choose a name that indicates that the Role is to be used by the Stack you're setting up.
-  - ~~Create a key pair (EC2 -> Key Pairs) that will be used to ssh into instances.~~ [Better to only give users ssh access IMO]
   - Create a new Stack in OpsWorks. Use the VPC we just set up, Ubuntu 14.04, no ssh key, Default IAM instance profile: the IAM Role we just created.
   - Open Advanced...
   - Chef 11.10
