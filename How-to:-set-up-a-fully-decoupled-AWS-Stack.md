@@ -11,6 +11,7 @@
   - Ensure the Stack can pull from the repo by adding a Repo ssh key.
   - Berkshelf? yes. Version 3.1.5.
   - Custom JSON: I'll revisit this in the sections that follow.
+  - Use OpsWorks security groups: no.
 
 **Add Users to the Stack:**
 
