@@ -77,6 +77,7 @@ Before we start creating instances, make sure you configure which Users you'd li
       "cluster.routing.allocation.awareness.attributes": "rack_id"
     }
   }
+}
 ```
 Notes on this config:
 - I explicitly set the ES version to 1.4.4.
