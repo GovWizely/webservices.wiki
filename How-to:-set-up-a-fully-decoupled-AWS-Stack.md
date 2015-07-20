@@ -130,6 +130,7 @@ It's worth mentioning that when researching LBs for ES, you'll typically find pe
     ```
  
 - Add the following recipes to the deploy list: gw_webservices::rails_config, gw_webservices::cors.
+- In the Networking section, set the "Public IP addresses" option to yes.
 - Add this JSON to the Stack's Custom JSON:
 ```
 {
