@@ -33,6 +33,7 @@ Before we start creating Layers, we need to create the Security Groups that each
 
     Note: There are two versions of the ES cookbook. This setup is using the old version (called the 0.3.x branch). The new version became the default midway through the development of this Stack, and is still going through active development. Since it's very new, I've left switching to it as a future improvement.
 
+- In the Networking section, set the "Public IP addresses" option to yes.
 - Add the following to the Stack's Custom JSON:
 ```
 {
