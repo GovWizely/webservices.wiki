@@ -92,6 +92,7 @@ Notes on this config:
 - I explicitly set the ES version to 1.4.4.
 - The elasticsearch-cloud-aws plugin version has to correspond with the ES version. Mappings between plugin and ES versions can be found in the [plugin's documentation](https://github.com/elastic/elasticsearch-cloud-aws). Here we use 2.4.2.
 - discovery.zen.ping.multicast must be disabled in AWS.
+- The discovery.ec2.tag.opsworks:stack **must** (repeat **must**) be set to the name of the Stack (i.e. the Name field in Stack Settings). Discovery of other nodes won't work unless this is the case.
 
 You can now add instances to the Layer. Once you have three instances online, log into one of them and do `curl localhost:9200`. If you get a 200 response, the cluster is healthy.
 
