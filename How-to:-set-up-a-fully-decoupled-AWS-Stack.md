@@ -39,7 +39,11 @@ Before we start creating Layers, we need to create the Security Groups that each
 
 - Create a Custom Layer called "Elasticsearch".
   - Use "Webservices-Elasticsearch" as its Security Group.
-- Add these recipes to the Setup list: java, elasticsearch, elasticsearch::aws, layer-custom::allocation-awareness.
+- Add these recipes to the Setup list:
+  - java
+  - elasticsearch
+  - elasticsearch::aws
+  - layer-custom::allocation-awareness
 
     Note: There are two versions of the ES cookbook. This setup is using the old version (called the 0.3.x branch). The new version became the default midway through the development of this Stack, and is still going through active development. Since it's very new, I've left switching to it as a future improvement.
 
@@ -146,7 +150,10 @@ In order to balance incoming query requests across all ES nodes, we need a load 
     Bundler version: 1.5.3
     ```
  
-- Add the following recipes to the deploy list: gw_webservices::rails_config, gw_webservices::cors.
+- Add the following recipes to the deploy list:
+  - gw_webservices::rails_config
+  - gw_webservices::cors
+  - gw_webservices::enforce_https
 - In the Networking section, set the "Public IP addresses" option to yes.
 - Add this JSON to the Stack's Custom JSON:
 ```
@@ -202,7 +209,11 @@ You may have noticed in the last section some config related to Sidekiq. At this
 Our approach is as follows: we create a Custom Layer called "Sidekiq", add some recipes that will start sidekiq on deploy etc., then rather than add a new instance to the layer, we just add one of the existing Rails instances (which handily already has the Rails app code necessary for the sidekiq runner).
 
 - Create a Custom Layer called "Sidekiq".
-- Add the following recipes to the deploy list: gw_webservices::crontabs, sidekiq::deploy gw_webservices::notify_third_parties, gw_webservices::adjust_elasticsearch_indices.
+- Add the following recipes to the deploy list:
+  - gw_webservices::crontabs
+  - sidekiq::deploy
+  - gw_webservices::notify_third_parties
+  - gw_webservices::adjust_elasticsearch_indices
 
     Note that in addition to installing sidekiq, these recipes install our cronjobs which import documents into our indices. They also do post deploy stuff, like inform Airbrake and New Relic that a deployment happened and adjust our indices based on new code that went out (create new indices, import data into empty indices, etc.).
 
