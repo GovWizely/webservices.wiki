@@ -166,7 +166,7 @@ In order to balance incoming query requests across all ES nodes, we need a load 
           "web_auth": "???"
         },
         "elasticsearch": {
-          "url": "http://PRIVATE-DNS-OF-ONE-OF-THE-NODES:9200"
+          "url": "http://DNS-NAME-OF-ES-LB:9200"
         }
       },
       "symlink_before_migrate": {
