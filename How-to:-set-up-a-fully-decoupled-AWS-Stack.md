@@ -117,6 +117,7 @@ In order to balance incoming query requests across all ES nodes, we need a load 
 - Add one Listener Configuration: HTTP:9200 -> HTTP:9200.
 - Select the one subnet we created when setting up the VPC.
 - Use the Webservices-ELB-Elasticsearch Security Group we created earlier.
+  - **Note:** for some reason, the Custom TCP rule on port 9200 for the Webservices-Rails SG rule doesn't seem to take effect. I had to add the each actual Rails instance public IP address to the SG before I could get the Rails instances to communicate with the ELB (e.g. for each instance, I added a rule like "Custom TCP 9200 IP_ADDRESS/32"). This cannot be correct, and needs to be sorted out.
 - Set the health check endpoint to HTTP:9200/. This will respond with 200 if the node has successfully joined the cluster. If the cluster is generally unhealthy, this endpoint will return 503 from all nodes, meaning the LB won't contain any instances which IMO is the correct behavior if the cluster is unhealthy.
 - Manually all all instances from the Elasticsearch Layer to be part of the LB.
 - Create the LB.
