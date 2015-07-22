@@ -20,10 +20,20 @@ Before we start creating instances, make sure you configure which Users you'd li
 
 **Security Groups**
 
-Before we start creating Layers, we need to create the Security Groups that each Layer will assign to its instances. It's easiest to do this all at once. Create two Security Groups:
+Before we start creating Layers, we need to create the Security Groups that each Layer will assign to its instances. It's easiest to do this all at once. Create four Security Groups:
 
-- "Webservices-Rails": allowing incoming traffic from the internet for SSH, HTTP and HTTPS.
-- "Webservices-Elasticsearch": allowing incoming traffic from the internet for SSH, TCP traffic on 9300 from other instancing in this Security Group, and TCP on 9200 from "Webservices-Rails" instances (this will probably change once I've documented adding an internal ELB for the ES cluster).
+- Webservices-Rails
+  - SSH TCP 22 0.0.0.0/0
+  - HTTP TCP 80 0.0.0.0/0
+  - HTTPS TCP 443 0.0.0.0/0
+- Webservices-Redis
+  - Custom TCP 6379 Webservices-Rails
+- Webservices-ELB-Elasticsearch
+  - Custom TCP 9200 Webservices-Rails
+- Webservices-Elasticsearch
+  - SSH TCP 22 0.0.0.0/0
+  - Custom TCP 9200 Webservices-ELB-Elasticsearch
+  - Custom TCP 9300 Webservices-Elasticsearch
 
 ## 1. Elasticsearch Layer
 
