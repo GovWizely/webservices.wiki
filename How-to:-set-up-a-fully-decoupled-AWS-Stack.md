@@ -22,10 +22,12 @@ Before we start creating instances, make sure you configure which Users you'd li
 
 Before we start creating Layers, we need to create the Security Groups that each Layer will assign to its instances. It's easiest to do this all at once. Create four Security Groups:
 
-- Webservices-Rails
-  - SSH TCP 22 0.0.0.0/0
+- Webservices-ELB-Rails
   - HTTP TCP 80 0.0.0.0/0
   - HTTPS TCP 443 0.0.0.0/0
+- Webservices-Rails
+  - SSH TCP 22 0.0.0.0/0
+  - HTTP TCP 80 Webservices-ELB-Rails
 - Webservices-Redis
   - Custom TCP 6379 Webservices-Rails
 - Webservices-ELB-Elasticsearch
