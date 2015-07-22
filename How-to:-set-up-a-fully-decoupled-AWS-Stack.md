@@ -129,7 +129,7 @@ In order to balance incoming query requests across all ES nodes, we need a load 
 
 ## 2. ElasticCache Instance
 
-[If you're setting up a single instance staging Stack, skip this and instead follow the 
+[If you're setting up a single instance staging Stack, skip this and instead follow the Single instance staging Stack instructions that come later.]
 
 - Create an ElastiCache Cluster, backed by Redis.
 - Create an Cache Security Group for the Cluster. Authorize "aws-opsworks-rails-app-server" EC2 Security Groups access. Add this as your Cluster's Security Group.
