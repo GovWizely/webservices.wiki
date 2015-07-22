@@ -110,14 +110,16 @@ You can now add instances to the Layer. Once you have three instances online, lo
 
 **Load Balancer**
 
-It follows from the fact that we have more than one ES node that we'd want to load balance incoming cluster traffic. I haven't set up such a load balancer at this time however. It's worth considering what we do and don't need from such a LB when deciding how to set this up:
+In order to balance incoming query requests across all ES nodes, we need a load balancer.
 
-The only incoming traffic will be from instances in the Rails Layer of this Stack. So, we don't need to open the LB to the outside word. We can restrict incoming traffic to only instances that have the "AWS-OpsWorks-Rails-Server" Security Group. There's a couple of solutions that therefore come to mind:
-
-- An AWS ELB contained in a VPS and set to be an "internal load balancer".
-- An HAProxy Layer, with a Security Group that only allows incoming traffic from the Rails Layer.
-
-It's worth mentioning that when researching LBs for ES, you'll typically find people discussing putting an HTTP server like nginx in front of the cluster, configuring access creds like basic auth, domain names, DNS, SSL, etc. I believe such discussion is for when you want the cluster to be publicly accessible over the internet. In our case, if make sure the firewall is as tight as possible, I don't think we need to slow down access to the cluster with all those things.
+- Go to EC2's Load Balancers page.
+- Create a Load Balancer inside the VPC we set up for the Stack. It cannot be an internal load balancer, since our ES instances live in a public facing subnet.
+- Add one Listener Configuration: HTTP:9200 -> HTTP:9200.
+- Select the one subnet we created when setting up the VPC.
+- Use the Webservices-ELB-Elasticsearch Security Group we created earlier.
+- Set the health check endpoint to HTTP:9200/. This will respond with 200 if the node has successfully joined the cluster. If the cluster is generally unhealthy, this endpoint will return 503 from all nodes, meaning the LB won't contain any instances which IMO is the correct behavior if the cluster is unhealthy.
+- Create the LB.
+- Take note of the LB's DNS Name, we'll need it when setting up the Rails App Server Layer.
 
 ## 2. ElasticCache Instance
 
