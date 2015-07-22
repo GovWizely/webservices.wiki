@@ -227,8 +227,7 @@ Our approach is as follows: we create a Custom Layer called "Sidekiq", add some 
   - gw_webservices::notify_third_parties
   - gw_webservices::adjust_elasticsearch_indices
 
-    Note that in addition to installing sidekiq, these recipes install our cronjobs which import documents into our indices. They also do post deploy stuff, like inform Airbrake and New Relic that a deployment happened and adjust our indices based on new code that went out (create new indices, import data into empty indices, etc.).
-
+  Note that in addition to installing sidekiq, these recipes install our cronjobs which import documents into our indices. They also do post deploy stuff, like inform Airbrake and New Relic that a deployment happened and adjust our indices based on new code that went out (create new indices, import data into empty indices, etc.).
 - Add an instance, but rather than create a new one, choose one of the existing Rails instances.
 - Add the following to the Stack Custom JSON (as per instructions in the [opsworks-sidekiq](https://github.com/brainyatom/opsworks-sidekiq) cookbook documentation:
 ```
