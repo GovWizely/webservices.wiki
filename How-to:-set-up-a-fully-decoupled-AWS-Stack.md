@@ -118,6 +118,7 @@ In order to balance incoming query requests across all ES nodes, we need a load 
 - Select the one subnet we created when setting up the VPC.
 - Use the Webservices-ELB-Elasticsearch Security Group we created earlier.
 - Set the health check endpoint to HTTP:9200/. This will respond with 200 if the node has successfully joined the cluster. If the cluster is generally unhealthy, this endpoint will return 503 from all nodes, meaning the LB won't contain any instances which IMO is the correct behavior if the cluster is unhealthy.
+- Manually all all instances from the Elasticsearch Layer to be part of the LB.
 - Create the LB.
 - Take note of the LB's DNS Name, we'll need it when setting up the Rails App Server Layer.
 
