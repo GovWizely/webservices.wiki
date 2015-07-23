@@ -254,6 +254,7 @@ Set up an ELB in front of the Rails instances in much the same way as the Elasti
 - Use the Webservices-ELB-Rails SG.
 - Add all Rails instances. If you want to dedicate the Sidekiq instance to only running imports, exclude it from the ELB.
 - For the health check, HTTP:80/ is usable.
+- If necessary, add a CNAME to your domain's DNS which points to the ELB.
 
 -- 
 ## Gotchas / Concerns
