@@ -177,13 +177,41 @@ In order to balance incoming query requests across all ES nodes, we need a load 
         "elasticsearch": {
           "url": "http://DNS-NAME-OF-ES-LB:9200"
         }
+        "sharepoint_trade_article": {
+          "aws": {
+            "region":            "",
+            "access_key_id":     "",
+            "secret_access_key": ""
+          }
+        },
+        "tariff_rate": {
+          "aws": {
+            "region":            "",
+            "access_key_id":     "",
+            "secret_access_key": ""
+          }
+        },
+        "developerportal_url": "",
+        "mailer_sender": "",
+        "action_mailer": {
+          "default_url_options": {
+            "host": "https://api.your.site"
+          },
+          "smtp_settings": {
+            "address": "",
+            "user_name": "",
+            "password": ""
+          }
+        },
+        "parature_api_access_token": ""
       },
       "symlink_before_migrate": {
         "config/elasticsearch.yml": "config/elasticsearch.yml",
         "config/initializers/secret_token.rb": "config/initializers/secret_token.rb",
         "config/initializers/devise_secrets.rb": "config/initializers/devise_secrets.rb",
         "config/initializers/sidekiq.rb": "config/initializers/sidekiq.rb",
-        "config/initializers/environmental_solution.rb": "config/initializers/environmental_solution.rb"
+        "config/initializers/environmental_solution.rb": "config/initializers/environmental_solution.rb",
+        "config/environments/YOUR-ENV-NAME.rb": "config/environments/YOUR-ENV-NAME.rb"
       }
     }
   }
