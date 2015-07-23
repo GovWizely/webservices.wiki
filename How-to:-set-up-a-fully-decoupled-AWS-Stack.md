@@ -48,7 +48,6 @@ Before we start creating Layers, we need to create the Security Groups that each
   - layer-custom::allocation-awareness
 
   Note: There are two versions of the ES cookbook. This setup is using the old version (called the 0.3.x branch). The new version became the default midway through the development of this Stack, and is still going through active development. Since it's very new, I've left switching to it as a future improvement.
-
 - In the Networking section, set the "Public IP addresses" option to yes.
 - Add the following to the Stack's Custom JSON:
 ```
@@ -143,15 +142,14 @@ In order to balance incoming query requests across all ES nodes, we need a load 
 
 - Create a Rails App Server Layer. The settings I used were as follows:
 
-    ```
-    Ruby version: 2.1
-    Rails stack: Apache2 and Passenger
-    Passenger version: 4.0.46
-    RubyGems version: 2.2.2
-    Install and manage Bundler: Yes
-    Bundler version: 1.5.3
-    ```
- 
+  ```
+  Ruby version: 2.1
+  Rails stack: Apache2 and Passenger
+  Passenger version: 4.0.46
+  RubyGems version: 2.2.2
+  Install and manage Bundler: Yes
+  Bundler version: 1.5.3
+  ```
 - Add the following recipes to the deploy list:
   - gw_webservices::rails_config
   - gw_webservices::cors
@@ -246,6 +244,16 @@ Our approach is as follows: we create a Custom Layer called "Sidekiq", add some 
 - You'll have to redeploy to the instance in order to get the additional Sidekiq stuff on there.
 
 ## Rails Layer Revisited: ELB
+
+Set up an ELB in front of the Rails instances in much the same way as the Elasticsearch ELB was set up. Notable differences:
+
+- Port configuration:
+  - 80 (HTTP) forwarding to 80 (HTTP) 
+  - 443 (HTTPS) forwarding to 80 (HTTP)
+- Add a necessary SSL cert to the ELB in accordance with the domain you wish to use.
+- Use the Webservices-ELB-Rails SG.
+- Add all Rails instances. If you want to dedicate the Sidekiq instance to only running imports, exclude it from the ELB.
+- For the health check, HTTP:80/ is usable.
 
 -- 
 ## Gotchas / Concerns
