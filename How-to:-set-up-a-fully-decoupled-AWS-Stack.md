@@ -20,7 +20,7 @@ Before we start creating instances, make sure you configure which Users you'd li
 
 #### Security Groups
 
-Before we start creating Layers, we need to create the Security Groups that each Layer will assign to its instances. It's easiest to do this all at once. Create four Security Groups:
+Before we start creating Layers, we need to create the Security Groups that each Layer will assign to its instances. It's easiest to do this all at once. Create five Security Groups:
 
 - Webservices-ELB-Rails
   - HTTP TCP 80 0.0.0.0/0
