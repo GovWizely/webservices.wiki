@@ -1,45 +1,14 @@
-This guide follows [the main setup guide](How-to:-set-up-a-fully-decoupled-AWS-Stack),
+This guide follows [the main setup guide](https://github.com/GovWizely/webservices/wiki/How-to:-set-up-a-fully-decoupled-AWS-Stack), but at each step points out differences that need to be done in order to set up on just a single instance.
 
 ## 0. Prereqs
 
 #### Create a new Stack:
 
-  - Create a VPC that the Stack will live in. Use [this guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/getting-started-create-vpc.html).
-    - Note: if you want to use m1.small instance types (i.e. if you're building a staging environment) don't put your subnet in us-east-1e, as apparently you cannot create these previous generation instances there).
-  - Create an IAM Role that ElasticSearch will use for "node discovery & custom Cloudwatch metrics". Give this Role AmazonEC2FullAccess and CloudFrontFullAccess policies. Choose a name that indicates that the Role is to be used by the Stack you're setting up.
-  - Create a new Stack in OpsWorks. Use the VPC we just set up, Ubuntu 14.04, no ssh key, Default IAM instance profile: the IAM Role we just created.
-  - Open Advanced...
-  - Chef 11.10
-  - Custom cookbook URL: `git@github.com:GovWizely/gw_webservices.git`
-  - Ensure the Stack can pull from the repo by adding a Repo ssh key (Read/Write access).
-  - Berkshelf? yes. Version 3.1.5.
-  - Custom JSON: I'll revisit this in the sections that follow.
-  - Use OpsWorks security groups: no.
-
-#### Stack Users
-
-Before we start creating instances, make sure you configure which Users you'd like to have ssh/sudo access to instances. You can do this via the Users button in the top right nav.
+Follow the steps given, but don't set up a VPC.
 
 #### Security Groups
 
-Before we start creating Layers, we need to create the Security Groups that each Layer will assign to its instances. It's easiest to do this all at once. Create five Security Groups:
-
-- Webservices-ELB-Rails
-  - HTTP TCP 80 0.0.0.0/0
-  - HTTPS TCP 443 0.0.0.0/0
-- Webservices-Rails
-  - SSH TCP 22 0.0.0.0/0
-  - HTTP TCP 80 Webservices-ELB-Rails
-- Webservices-Redis
-  - Custom TCP 6379 Webservices-Rails
-- Webservices-ELB-Elasticsearch
-  - Custom TCP 9200 Webservices-Rails
-- Webservices-Elasticsearch
-  - SSH TCP 22 0.0.0.0/0
-  - Custom TCP 9200 Webservices-ELB-Elasticsearch
-  - Custom TCP 9300 Webservices-Elasticsearch
-
-[ **Single instance staging Stack**: just create one SG called "Webservices-SingleInstance, with SSH, HTTP and HTTPS open to the world.]
+Rather than set up all describe, just create one SG called "Webservices-SingleInstance, with SSH, HTTP and HTTPS open to the world.
 
 ## 1. Elasticsearch Layer
 
