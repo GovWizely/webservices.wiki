@@ -1,4 +1,4 @@
-This guide follows [the main setup guide](),
+This guide follows [the main setup guide](How-to:-set-up-a-fully-decoupled-AWS-Stack),
 
 ## 0. Prereqs
 
