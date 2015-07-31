@@ -37,6 +37,8 @@ Before we start creating Layers, we need to create the Security Groups that each
   - Custom TCP 9200 Webservices-ELB-Elasticsearch
   - Custom TCP 9300 Webservices-Elasticsearch
 
+[ **Single instance staging Stack**: just create one SG called "Webservices-SingleInstance, with SSH, HTTP and HTTPS open to the world.]
+
 ## 1. Elasticsearch Layer
 
 - Create a Custom Layer called "Elasticsearch".
