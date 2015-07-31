@@ -218,9 +218,8 @@ In order to balance incoming query requests across all ES nodes, we need a load 
 }
 ```
 
-#### Single instance staging Stack
-
-If you want everything to be running on only one instance, then you need to install Redis on the Rails instance, rather than use ElastiCache. In order to do that, add `redis-server` to the list of OS Packages in the Layer's settings. After that, remove the deploy.webservices.config.sidekiq and deploy.webservices.symlink_before_migrate."config/initializers/sidekiq.rb" settings from the Stack's Custom JSON. In the absence of Sidekiq settings Sidekiq will talk to localhost:9200.
+[ **Single instance staging Stack**:
+- Remove deploy.webservices.config.sidekiq, deploy.webservices.config.elasticsearch, deploy.webservices.symlink_before_migrate."config/elasticsearch.yml" and deploy.webservices.symlink_before_migrate."config/sidekiq.yml" from the Stack Custom JSON. ]
 
 #### Rails App
 
