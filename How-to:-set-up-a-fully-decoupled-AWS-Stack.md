@@ -115,7 +115,11 @@ Notes on this config:
 
 You can now add instances to the Layer. Once you have three instances online, log into one of them and do `curl localhost:9200`. If you get a 200 response, the cluster is healthy.
 
+[ **Single instance staging Stack**: expected_nodes, minimum_master_nodes should be 1. ec2.groups should be Webservices-SingleInstance.]
+
 #### Load Balancer
+
+[ **Single instance staging Stack**: skip all this.]
 
 In order to balance incoming query requests across all ES nodes, we need a load balancer.
 
