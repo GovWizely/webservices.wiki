@@ -229,7 +229,11 @@ In order to balance incoming query requests across all ES nodes, we need a load 
 
 #### Rails App
 
-Go to "Apps" and "Add an App". Most settings are relatively straight-forward. Add some instances to the Layer and you're good to go.
+- Go to "Apps" and "Add an App".
+- Call it "webservices".
+- Git URL is `https://github.com/GovWizely/webservices`. Note that this is the HTTPS URL, since webservices is open-source. Using the public URL allows us to avoid adding a deploy key etc.
+
+Most other settings are relatively straight-forward. Add some instances to the Layer and you're good to go.
 
 Note that we'll revisit the Rails App Server Layer later when setting up a public facing load balancer.
 
