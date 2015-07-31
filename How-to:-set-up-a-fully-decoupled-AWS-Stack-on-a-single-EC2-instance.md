@@ -12,6 +12,8 @@ Rather than set up all describe, just create one SG called "Webservices-SingleIn
 
 ## 1. Elasticsearch Layer
 
+We need to create 
+
 - Create a Custom Layer called "Elasticsearch".
   - Use "Webservices-Elasticsearch" as its Security Group.
 - Add these recipes to the Setup list:
