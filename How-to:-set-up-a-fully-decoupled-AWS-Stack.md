@@ -1,4 +1,4 @@
-[ If you're setting up a single-instance stack, follow [these instructions](https://github.com/GovWizely/webservices/wiki/How-to:-set-up-a-fully-decoupled-AWS-Stack-on-a-single-EC2-instance) also.]
+[If you're setting up a single-instance stack, follow [these instructions](https://github.com/GovWizely/webservices/wiki/How-to:-set-up-a-fully-decoupled-AWS-Stack-on-a-single-EC2-instance) also.]
 
 ## 0. Prereqs
 
