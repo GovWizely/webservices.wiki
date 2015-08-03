@@ -37,3 +37,7 @@ Remove deploy.webservices.config.sidekiq, deploy.webservices.config.elasticsearc
 ## 4. Sidekiq Layer
 
 Add `redis-server` as an OS Package to your layer.
+
+## Gotchas
+
+The recipe 
