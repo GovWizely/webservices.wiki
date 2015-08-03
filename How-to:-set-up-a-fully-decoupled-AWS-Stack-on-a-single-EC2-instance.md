@@ -14,11 +14,11 @@ Rather than set up all described, just create one SG called "Webservices-SingleI
 
 In order to control the order in which recipes are applied, it's better to just create one layer and apply everything to it. Since one component of our stack is a Rails server, this single layer needs to be a Rails App Server layer. So for each layer described in the main documentation, follow the steps given but apply them to your one Rails App Server layer.
 
-What follow are single-instance-specific instructions for each layer:
+What follows are single-instance-specific instructions for each layer:
 
 ## Elasticsearch Layer
 
-The config settins expected_nodes and minimum_master_nodes should be 1. ec2.groups should be Webservices-SingleInstance.
+The config settings expected_nodes and minimum_master_nodes should be 1. ec2.groups should be Webservices-SingleInstance.
 
 #### Load Balancer
 
