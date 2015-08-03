@@ -40,4 +40,12 @@ Add `redis-server` as an OS Package to your layer.
 
 ## Gotchas
 
-The recipe 
+It's possible that a Setup run will fail due to `gw_webservices::adjust_elasticsearch_indices` not being able to connect to Elasticsearch. This can happen if ES hasn't had enough time to start up, or if it fails to start at all (which can happen if the instance has already had a failed Setup run against it). If this happens, here's what to do:
+
+- Remove `gw_webservices::adjust_elasticsearch_indices` from the list of deploy recipes.
+- Run a Setup command against the instance. It should complete successfully.
+- ssh to the instance and check if ES is running. If not, start it with `sudo service elasticsearch start`.
+- Add `gw_webservices::adjust_elasticsearch_indices` back to the deploy recipe list.
+- Perform a deploy.
+
+After this, everything will be running normally.
