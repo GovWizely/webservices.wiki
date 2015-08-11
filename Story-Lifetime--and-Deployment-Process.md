@@ -24,18 +24,9 @@ The following points describe a story's lifetime, while also giving instructions
 
 As much as possible, we'll use the "staging" branch to deploy to staging.
 
-The trick to managing staging is to be aware of everything that needs to be there when you need to deploy something. e.g., if you need to deploy someone's work, but there are other changes already on staging that haven't been reviewed yet, you need to set the staging branch up so that it contains both changes. There are several ways you can do this. Starting from scratch, I'd do:
-```
-git fetch
-git checkout staging
-git reset --hard origin/master
-git cherry-pick [sha of work that's already there]
-git cherry-pick [sha of work I'm deploying]
-git push -f origin staging
-```
-YMMV. A merge-based approach may work just as well. You may find that all you need to do is merge/cherry-pick onto staging (i.e. there may be no need to `reset` to master). As long as you get everything that needs to be on the staging branch in place, exact instructions aren't that useful here.
+In most cases, what's on staging will be one or more open PRs. The branch for each PR will have been merged to the staging branch, and the PR will have been given the label "on staging".
 
-Once the staging branch contains everything necessary and passes specs, deploy. If possible, mark all "Finished" stories as "Delivered" afterwards. 
+If you'd like to deploy something to staging and there are already several PRs deployed, just check out the staging branch and merge what you'd like to deploy. If the PRs which are already there need rebasing, you may have to rebase everything, reset the staging branch to master then re-merge all branches that need to be staged.
 
 ### Code Review
 
