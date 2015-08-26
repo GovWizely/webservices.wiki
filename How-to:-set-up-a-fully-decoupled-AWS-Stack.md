@@ -65,10 +65,10 @@ Before we start creating Layers, we need to create the Security Groups that each
     "install_flavor": "oracle"
   },
   "elasticsearch": {
-    "version": "1.4.4",
+    "version": "1.7.1",
     "plugins": {
       "elasticsearch/elasticsearch-cloud-aws": {
-        "version": "2.4.2"
+        "version": "2.7.0"
       }
     },
     "cluster": {
