@@ -32,7 +32,14 @@ Skip all this.
 
 #### Rails App Server Layer
 
-Remove deploy.webservices.config.sidekiq, deploy.webservices.config.elasticsearch, deploy.webservices.symlink_before_migrate."config/elasticsearch.yml" and deploy.webservices.symlink_before_migrate."config/sidekiq.yml" from the Stack Custom JSON.
+Remove:
+
+- deploy.webservices.config.sidekiq
+- deploy.webservices.config.elasticsearch
+- deploy.webservices.symlink_before_migrate."config/elasticsearch.yml"
+- deploy.webservices.symlink_before_migrate."config/initializers/sidekiq.rb"
+
+from the Stack Custom JSON.
 
 ## 4. Sidekiq Layer
 
