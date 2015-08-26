@@ -45,7 +45,8 @@ Add all recipes as listed **except for** `gw_webservices::adjust_elasticsearch_i
 
 ## 4. Sidekiq Layer
 
-Add `redis-server` as an OS Package to your layer.
+- Add `redis-server` as an OS Package to your layer.
+- Add a `-c 5` option to the sidekiq command to reduce the concurrency (and therefore server load).
 
 ## Gotchas
 
