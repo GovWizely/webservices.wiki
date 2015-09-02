@@ -18,7 +18,9 @@ What follows are single-instance-specific instructions for each layer:
 
 ## Elasticsearch Layer
 
-The config settings expected_nodes and minimum_master_nodes should be 1. ec2.groups should be Webservices-SingleInstance.
+- The config settings expected_nodes and minimum_master_nodes should be 1.
+- ec2.groups should be Webservices-SingleInstance.
+- Add `elasticsearch.allocated_memory: 1024m` to config. This will limit the amount of memory ES uses, allowing it to run stably on an m3.medium instance (which you'll want to use in order to keep costs down).
 
 #### Load Balancer
 
