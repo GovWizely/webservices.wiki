@@ -45,6 +45,8 @@ from the Stack Custom JSON.
 
 Add all recipes as listed **except for** `gw_webservices::adjust_elasticsearch_indices`. After your instance has successfully set up, add `gw_webservices::adjust_elasticsearch_indices` to the deploy list and perform a deployment. This is necessary as the recipe requires Elasticsearch to be running, yet if it is in the initial setup list Elasticsearch (seems to) not have enough time to start, causing the recipe to fail.
 
+For the time-being, use the `calum/fully-decoupled-staging` branch.
+
 ## 4. Sidekiq Layer
 
 - Add `redis-server` as an OS Package to your layer.
