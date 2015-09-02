@@ -39,7 +39,7 @@ Skip all this.
   - deploy.webservices.config.elasticsearch
   - deploy.webservices.symlink_before_migrate."config/elasticsearch.yml"
   - deploy.webservices.symlink_before_migrate."config/initializers/sidekiq.rb"
-    from the Stack Custom JSON.
+  from the Stack Custom JSON.
 - For the time-being, use the `calum/fully-decoupled-staging` branch.
 - Add all recipes as listed **except for** `gw_webservices::adjust_elasticsearch_indices`. After your instance has successfully set up, add `gw_webservices::adjust_elasticsearch_indices` to the deploy list and perform a deployment. This is necessary as the recipe requires Elasticsearch to be running, yet if it is in the initial setup list Elasticsearch (seems to) not have enough time to start, causing the recipe to fail.
 
