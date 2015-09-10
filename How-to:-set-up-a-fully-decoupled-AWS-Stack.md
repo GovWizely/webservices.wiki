@@ -109,8 +109,8 @@ Before we start creating Layers, we need to create the Security Groups that each
 }
 ```
 Notes on this config:
-- I explicitly set the ES version to 1.4.4.
-- The elasticsearch-cloud-aws plugin version has to correspond with the ES version. Mappings between plugin and ES versions can be found in the [plugin's documentation](https://github.com/elastic/elasticsearch-cloud-aws). Here we use 2.4.2.
+- I explicitly set the ES version to 1.7.1.
+- The elasticsearch-cloud-aws plugin version has to correspond with the ES version. Mappings between plugin and ES versions can be found in the [plugin's documentation](https://github.com/elastic/elasticsearch-cloud-aws). Here we use 2.7.1.
 - discovery.zen.ping.multicast must be disabled in AWS.
 - The discovery.ec2.tag.opsworks:stack **must** (repeat **must**) be set to the name of the Stack (i.e. the Name field in Stack Settings). Discovery of other nodes won't work unless this is the case.
 - The discovery.ec2.groups setting should be set to the name of the Security Group given to Elasticsearch Layer instances.
