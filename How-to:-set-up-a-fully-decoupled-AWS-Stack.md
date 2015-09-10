@@ -68,7 +68,7 @@ Before we start creating Layers, we need to create the Security Groups that each
     "version": "1.7.1",
     "plugins": {
       "elasticsearch/elasticsearch-cloud-aws": {
-        "version": "2.7.0"
+        "version": "2.7.1"
       }
     },
     "cluster": {
