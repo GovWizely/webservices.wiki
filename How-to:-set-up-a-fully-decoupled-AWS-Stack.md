@@ -10,7 +10,7 @@
   - Create a new Stack in OpsWorks. Use the VPC we just set up, Ubuntu 14.04, no ssh key, Default IAM instance profile: the IAM Role we just created.
   - Open Advanced...
   - Chef 11.10
-  - Custom cookbook URL: `git@github.com:GovWizely/gw_webservices.git`
+  - Custom cookbook URL: `git@github.com:GovWizely/webservices-cookbook.git`
   - Ensure the Stack can pull from the repo by adding a Repo ssh key (Read/Write access).
   - Berkshelf? yes. Version 3.1.5.
   - Custom JSON: I'll revisit this in the sections that follow.
